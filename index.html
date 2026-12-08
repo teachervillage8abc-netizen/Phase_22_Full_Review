@@ -1,0 +1,2049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 8 // Infinitives &amp; Gerunds — 2026 Liquid Glass ESL Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cobaltInk: '#0f2942',
+            cerulean: '#0284c7',
+            laguna: '#0d9488',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ==========================================================================
+       2026 LIQUID GLASS & OPTICAL ACRYLIC DESIGN SYSTEM
+       Inspired by polished clear acrylic, water-droplet lenses & sunlit horizons
+       ========================================================================== */
+    :root {
+      --ink-primary: #0f2942;
+      --ink-secondary: #2c4c6b;
+      --ink-muted: #527392;
+      --cerulean: #0284c7;
+      --laguna: #0d9488;
+      --crystal-surface: rgba(255, 255, 255, 0.44);
+      --crystal-surface-strong: rgba(255, 255, 255, 0.68);
+      --specular-rim: rgba(255, 255, 255, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      /* Luminous sunlit sky-cerulean to tranquil teal-alabaster horizon */
+      background:
+        radial-gradient(120% 85% at 50% 0%, #e0f4ff 0%, #bae6fd 32%, #99e2d8 68%, #f4f9fb 100%);
+      background-attachment: fixed;
+    }
+
+    /* Animated Sunlit Caustic Rays & Horizon Sheen */
+    .caustic-sky {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .caustic-wave {
+      position: absolute;
+      width: 160%;
+      height: 160%;
+      left: -30%;
+      top: -30%;
+      background:
+        radial-gradient(ellipse 45% 32% at 28% 22%, rgba(255, 255, 255, 0.72) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 38% at 76% 30%, rgba(125, 211, 252, 0.45) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 40% at 52% 82%, rgba(45, 212, 191, 0.32) 0%, transparent 72%);
+      animation: causticDrift 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes causticDrift {
+      0% { transform: translate3d(-2%, -1%, 0) rotate(0deg) scale(1); }
+      100% { transform: translate3d(2.5%, 1.5%, 0) rotate(3deg) scale(1.04); }
+    }
+
+    /* Floating Refractive Water-Droplet / Glass Spheres in Background Depth */
+    .optical-sphere {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        circle at 30% 26%,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(255, 255, 255, 0.34) 24%,
+        rgba(186, 230, 253, 0.14) 58%,
+        rgba(13, 148, 136, 0.22) 86%,
+        rgba(255, 255, 255, 0.78) 100%
+      );
+      box-shadow:
+        inset 0 8px 18px rgba(255, 255, 255, 0.95),
+        inset 0 -12px 24px rgba(2, 132, 199, 0.25),
+        0 24px 48px -12px rgba(15, 41, 66, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      animation: sphereLevitate 14s ease-in-out infinite alternate;
+    }
+
+    .optical-sphere::after {
+      content: "";
+      position: absolute;
+      top: 14%;
+      left: 18%;
+      width: 28%;
+      height: 16%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.15));
+      transform: rotate(-28deg);
+    }
+
+    .sphere-1 { width: 170px; height: 170px; top: 9%; left: 5%; animation-delay: 0s; }
+    .sphere-2 { width: 115px; height: 115px; top: 20%; right: 7%; animation-delay: -4s; }
+    .sphere-3 { width: 210px; height: 210px; bottom: 11%; right: 4%; animation-delay: -8s; }
+    .sphere-4 { width: 88px; height: 88px; bottom: 18%; left: 8%; animation-delay: -6s; }
+
+    @keyframes sphereLevitate {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-18px) scale(1.03); }
+    }
+
+    /* ==========================================================================
+       THICK BEVELED LIQUID GLASS SURFACES (Optical Acrylic Slab & Capsules)
+       ========================================================================== */
+    .liquid-slab {
+      position: relative;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.32) 48%,
+        rgba(224, 242, 254, 0.46) 100%
+      );
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      border-radius: 36px;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        /* Outer caustic shadow on sunlit surface */
+        0 30px 65px -16px rgba(15, 41, 66, 0.16),
+        0 10px 24px -8px rgba(2, 132, 199, 0.14),
+        /* Thick beveled acrylic top-left specular rim */
+        inset 0 2px 3px 0 rgba(255, 255, 255, 0.98),
+        inset 2px 0 3px 0 rgba(255, 255, 255, 0.85),
+        /* Bottom-right optical depth refraction */
+        inset 0 -3px 6px 0 rgba(2, 132, 199, 0.16),
+        inset -2px 0 4px 0 rgba(13, 148, 136, 0.12);
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    /* Top specular light-arc glint across the slab */
+    .liquid-slab::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 7%;
+      right: 7%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 1), transparent);
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+
+    /* Top Floating Crystal Pill Bar */
+    .crystal-pill-bar {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.76) 0%,
+        rgba(255, 255, 255, 0.42) 100%
+      );
+      backdrop-filter: blur(24px) saturate(170%);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 16px 38px -10px rgba(15, 41, 66, 0.13),
+        inset 0 2px 2px rgba(255, 255, 255, 1),
+        inset 0 -2px 4px rgba(2, 132, 199, 0.14);
+    }
+
+    /* Bottom Floating Liquid Glass Spatial Dock (Inspired by Reference Screenshot 1) */
+    .spatial-dock {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.64) 0%,
+        rgba(224, 242, 254, 0.46) 55%,
+        rgba(186, 230, 253, 0.56) 100%
+      );
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border-radius: 30px;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 24px 50px -10px rgba(15, 41, 66, 0.22),
+        0 6px 16px -4px rgba(2, 132, 199, 0.18),
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        inset 0 -3px 6px rgba(2, 132, 199, 0.22);
+    }
+
+    /* Glossy Refractive Squircle / Pill Icons inside Dock */
+    .dock-squircle {
+      position: relative;
+      border-radius: 20px;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.88) 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(186, 230, 253, 0.55) 100%
+      );
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 8px 18px -4px rgba(15, 41, 66, 0.15),
+        inset 0 2px 2px rgba(255, 255, 255, 1),
+        inset 0 -2px 4px rgba(2, 132, 199, 0.2);
+      transition: all 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Top specular arc glint inside each squircle */
+    .dock-squircle::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 14%;
+      right: 14%;
+      height: 36%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.0) 100%);
+      pointer-events: none;
+    }
+
+    .dock-squircle:hover {
+      transform: translateY(-6px) scale(1.07);
+      box-shadow:
+        0 16px 28px -6px rgba(2, 132, 199, 0.28),
+        inset 0 2px 3px rgba(255, 255, 255, 1);
+    }
+
+    .dock-squircle.dock-active {
+      background: linear-gradient(
+        145deg,
+        #38bdf8 0%,
+        #0284c7 55%,
+        #0d9488 100%
+      );
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.98);
+      box-shadow:
+        0 14px 28px -5px rgba(2, 132, 199, 0.42),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85);
+    }
+
+    /* Glossy Specular Pill Buttons */
+    .glass-btn {
+      position: relative;
+      overflow: hidden;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.48) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      color: var(--ink-primary);
+      font-weight: 600;
+      box-shadow:
+        0 8px 20px -5px rgba(15, 41, 66, 0.14),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 1),
+        inset 0 -2px 3px rgba(2, 132, 199, 0.14);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .glass-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(224, 242, 254, 0.72) 100%);
+      box-shadow:
+        0 12px 24px -5px rgba(2, 132, 199, 0.24),
+        inset 0 1.5px 2px rgba(255, 255, 255, 1);
+    }
+    .glass-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .glass-btn-cerulean {
+      position: relative;
+      overflow: hidden;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 52%, #0d9488 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow:
+        0 12px 26px -6px rgba(2, 132, 199, 0.45),
+        inset 0 2px 2px rgba(255, 255, 255, 0.85),
+        inset 0 -2px 4px rgba(15, 41, 66, 0.25);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .glass-btn-cerulean::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 10%;
+      right: 10%;
+      height: 42%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 100%);
+      pointer-events: none;
+    }
+    .glass-btn-cerulean:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        0 16px 32px -6px rgba(2, 132, 199, 0.55),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    }
+
+    /* Refractive Option Capsules */
+    .lens-option {
+      position: relative;
+      border-radius: 22px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.74) 0%,
+        rgba(255, 255, 255, 0.38) 100%
+      );
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 6px 16px -4px rgba(15, 41, 66, 0.08),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lens-option:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.94) 0%,
+        rgba(224, 242, 254, 0.65) 100%
+      );
+      border-color: #38bdf8;
+      box-shadow:
+        0 12px 24px -6px rgba(2, 132, 199, 0.2),
+        inset 0 1.5px 2px rgba(255, 255, 255, 1);
+    }
+    .lens-option-selected {
+      background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.24) 0%,
+        rgba(13, 148, 136, 0.18) 100%
+      ) !important;
+      border-color: #0284c7 !important;
+      box-shadow:
+        0 0 0 2px rgba(2, 132, 199, 0.25),
+        0 14px 28px -6px rgba(2, 132, 199, 0.26),
+        inset 0 2px 2px rgba(255, 255, 255, 0.95) !important;
+    }
+
+    /* Recessed Crystal Input Well (Strictly Zero Ghost Text) */
+    .crystal-input-well {
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      color: var(--ink-primary);
+      box-shadow:
+        inset 0 3px 8px rgba(15, 41, 66, 0.11),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.9),
+        0 4px 12px rgba(2, 132, 199, 0.08);
+      transition: all 0.2s ease;
+    }
+    .crystal-input-well:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.96);
+      border-color: #0284c7;
+      box-shadow:
+        inset 0 2px 6px rgba(2, 132, 199, 0.14),
+        0 0 0 4px rgba(56, 189, 248, 0.24);
+    }
+
+    /* Micro-animations */
+    @keyframes lensBounce {
+      0% { transform: scale(0.97); }
+      55% { transform: scale(1.012); }
+      100% { transform: scale(1); }
+    }
+    @keyframes lensShake {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      68% { transform: translateX(-4px); }
+      85% { transform: translateX(4px); }
+    }
+    .anim-correct { animation: lensBounce 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .anim-wrong { animation: lensShake 0.38s ease-in-out; }
+
+    /* Clean scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(2, 132, 199, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(2, 132, 199, 0.5); }
+  </style>
+</head>
+<body class="pb-32">
+
+  <!-- Hidden SVG Specular & Refraction Filter Definition -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <filter id="liquid-specular" x="-10%" y="-10%" width="120%" height="120%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
+        <feSpecularLighting in="blur" surfaceScale="4" specularConstant="0.85" specularExponent="28" lighting-color="#ffffff" result="specOut">
+          <fePointLight x="-200" y="-300" z="350" />
+        </feSpecularLighting>
+        <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specOut2" />
+        <feComposite in="SourceGraphic" in2="specOut2" operator="arithmetic" k1="0" k2="1" k3="0.45" k4="0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Luminous Sunlit Sky-Cerulean Backdrop + Floating Optical Spheres -->
+  <div class="caustic-sky">
+    <div class="caustic-wave"></div>
+  </div>
+  <div class="optical-sphere sphere-1"></div>
+  <div class="optical-sphere sphere-2"></div>
+  <div class="optical-sphere sphere-3"></div>
+  <div class="optical-sphere sphere-4"></div>
+
+  <!-- MAIN SPATIAL VIEWPORT -->
+  <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 flex flex-col gap-5">
+
+    <!-- 1. TOP FLOATING CRYSTAL PILL BAR -->
+    <header class="crystal-pill-bar rounded-full px-4 sm:px-6 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Glossy Water-Drop Emblem -->
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-sky-300 via-cerulean to-laguna p-[1.5px] shadow-md shrink-0">
+          <div class="w-full h-full rounded-full bg-white/85 flex items-center justify-center font-display font-extrabold text-sm text-cerulean">
+            U8
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-widest text-cerulean">
+              Unit 8 • Helping Others
+            </span>
+            <span class="hidden sm:inline-block text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/75 text-laguna border border-white">
+              Boxes 8.1–8.18
+            </span>
+          </div>
+          <h1 class="font-display font-extrabold text-sm sm:text-base text-cobaltInk tracking-tight">
+            Infinitives &amp; Gerunds Optical Studio
+          </h1>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Capsules -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- SVG Progress Ring + Mastered Count -->
+        <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-white/65 border border-white shadow-sm">
+          <svg class="w-6 h-6 -rotate-90" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(2,132,199,0.16)" stroke-width="4" />
+            <circle id="progress-ring-circle" cx="18" cy="18" r="14" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" stroke-dasharray="87.96" stroke-dashoffset="87.96" />
+          </svg>
+          <div class="leading-tight">
+            <div class="text-[9px] font-mono uppercase text-slate-500">Mastered</div>
+            <div id="hud-mastered" class="font-display font-bold text-xs sm:text-sm text-cobaltInk">0 / 50</div>
+          </div>
+        </div>
+
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-white/65 border border-white shadow-sm leading-tight">
+          <div>
+            <div class="text-[9px] font-mono uppercase text-slate-500">Accuracy</div>
+            <div id="hud-accuracy" class="font-display font-bold text-xs sm:text-sm text-cerulean">—%</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/65 border border-white shadow-sm leading-tight">
+          <div>
+            <div class="text-[9px] font-mono uppercase text-slate-500">Streak</div>
+            <div id="hud-streak" class="font-display font-bold text-xs sm:text-sm text-laguna">0 ✦</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. CENTER-STAGE FLOATING OPTICAL ACRYLIC SLAB -->
+    <main id="stage-container">
+
+      <!-- VIEW A: PRACTICE STAGE (50 ITEMS) -->
+      <section id="view-practice" class="flex flex-col gap-4">
+
+        <!-- Compact Floating Filter Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="pill-filter-all" onclick="setFilterMode('all')" class="glass-btn-cerulean px-3.5 py-1.5 text-xs cursor-pointer">
+              All 50 Items
+            </button>
+            <button id="pill-filter-unmastered" onclick="setFilterMode('unmastered')" class="glass-btn px-3.5 py-1.5 text-xs cursor-pointer">
+              Needs Practice
+            </button>
+            <button id="pill-filter-bookmarked" onclick="setFilterMode('bookmarked')" class="glass-btn px-3.5 py-1.5 text-xs cursor-pointer">
+              Saved (<span id="bookmark-count">0</span>)
+            </button>
+            <select id="box-select-dropdown" onchange="setBoxFilter(this.value)" aria-label="Filter by Grammar Box" class="crystal-input-well px-3.5 py-1.5 text-xs font-semibold text-cobaltInk cursor-pointer">
+              <option value="ALL">All 18 Grammar Boxes (8.1–8.18)</option>
+            </select>
+          </div>
+
+          <button onclick="openItemStripModal()" class="glass-btn px-3.5 py-1.5 text-xs flex items-center gap-1.5 cursor-pointer">
+            <span>Jump 1–50</span>
+            <span class="font-mono text-[11px] text-cerulean" id="filtered-count-chip">50</span>
+          </button>
+        </div>
+
+        <!-- THE THICK BEVELED OPTICAL ACRYLIC QUESTION SLAB -->
+        <div id="optical-card" class="liquid-slab p-6 sm:p-9">
+          <!-- Top Metadata Pills -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 mb-5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="item-number-pill" class="px-3.5 py-1 rounded-full bg-white/80 border border-white font-mono text-xs font-bold text-cobaltInk shadow-sm">
+                ITEM 1 / 50
+              </span>
+              <span id="item-type-pill" class="px-3.5 py-1 rounded-full bg-sky-500/15 border border-white font-mono text-xs font-semibold text-cerulean">
+                MULTIPLE CHOICE
+              </span>
+              <button onclick="inspectActiveGrammarBox()" id="item-box-pill" class="px-3.5 py-1 rounded-full bg-teal-500/15 hover:bg-teal-500/25 border border-white font-mono text-xs font-semibold text-laguna transition cursor-pointer flex items-center gap-1.5" title="Inspect this Grammar Box lens">
+                <span>BOX 8.1</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 16v-4m0-4h.01"/></svg>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="item-reading-tag" class="hidden sm:inline-block text-xs font-medium text-slate-600 bg-white/55 px-3 py-1 rounded-full border border-white/80">
+                Andrew Carnegie
+              </span>
+              <button onclick="toggleBookmark()" id="bookmark-btn" class="w-9 h-9 rounded-full bg-white/75 hover:bg-white border border-white flex items-center justify-center text-slate-500 shadow-sm transition cursor-pointer" title="Save item for later review">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Instruction Prompt -->
+          <p id="item-instruction" class="text-xs sm:text-sm font-semibold text-cerulean mb-3 tracking-wide">
+            Choose the grammatically correct form to complete the sentence.
+          </p>
+
+          <!-- Recessed Crystal Prompt Well -->
+          <div class="rounded-3xl bg-white/60 border border-white/95 p-5 sm:p-7 mb-6 shadow-inner">
+            <p id="item-stem" class="font-display text-lg sm:text-xl md:text-2xl font-bold text-cobaltInk leading-relaxed"></p>
+            <div id="item-clue-badge" class="hidden mt-3.5 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-100/90 border border-white font-mono text-xs font-semibold text-cerulean shadow-sm"></div>
+          </div>
+
+          <!-- Interactive Answer Zone (Options or Zero-Ghost-Text Crystal Input Well) -->
+          <div id="answer-zone" class="mb-6"></div>
+
+          <!-- Immediate Feedback & Try-Again Optical Capsule -->
+          <div id="feedback-capsule" class="hidden rounded-3xl p-5 mb-6 border-2 transition-all">
+            <div class="flex items-start gap-3.5">
+              <div id="feedback-badge-icon" class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 font-bold text-lg shadow-sm"></div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 id="feedback-heading" class="font-display font-extrabold text-base sm:text-lg"></h3>
+                  <span id="feedback-box-tag" class="px-3 py-0.5 rounded-full bg-white/80 border border-white font-mono text-[11px] font-semibold text-cobaltInk"></span>
+                </div>
+                <p id="feedback-body" class="text-sm text-cobaltInk/90 leading-relaxed mt-1.5"></p>
+                <div id="feedback-solution-pill" class="hidden mt-3 px-4 py-2 rounded-2xl bg-white/85 border border-white font-mono text-xs sm:text-sm font-semibold text-cerulean"></div>
+                <div id="feedback-buttons" class="flex flex-wrap items-center gap-2.5 mt-4"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation & Check Answer Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/80">
+            <button onclick="goPrev()" id="btn-prev" class="glass-btn px-5 py-2.5 text-xs sm:text-sm disabled:opacity-40 cursor-pointer">
+              ← Previous
+            </button>
+
+            <div class="flex items-center gap-2.5">
+              <button onclick="checkUserAnswer()" id="btn-check" class="glass-btn-cerulean px-7 py-3 text-sm sm:text-base cursor-pointer">
+                Check Answer
+              </button>
+              <button onclick="goNext()" id="btn-next" class="glass-btn px-5 py-2.5 text-xs sm:text-sm cursor-pointer">
+                Next →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW B: 18 REFRACTIVE GRAMMAR LENSES (8.1 – 8.18) -->
+      <section id="view-lenses" class="hidden liquid-slab p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-widest text-cerulean">Unit 8 Optical Reference</span>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-cobaltInk">All 18 Grammar Lenses (8.1 – 8.18)</h2>
+          </div>
+          <input
+            type="text"
+            id="lens-search-input"
+            oninput="renderGrammarLenses(this.value)"
+            aria-label="Filter grammar lenses"
+            class="crystal-input-well px-4 py-2 text-xs sm:text-sm w-full sm:w-64"
+          />
+        </div>
+        <div id="lenses-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[64vh] overflow-y-auto pr-1"></div>
+      </section>
+
+      <!-- VIEW C: LIVE WEAK-SPOT RADAR (8.1 – 8.18 DIAGNOSTICS) -->
+      <section id="view-radar" class="hidden liquid-slab p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-widest text-laguna">Adaptive Student-Paced Analytics</span>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-cobaltInk">Grammar Box Mastery Radar (8.1 – 8.18)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Select any Grammar Box lens below to practice only that target rule.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="targetWeakBoxes()" class="glass-btn-cerulean px-4 py-2 text-xs cursor-pointer">
+              Practice Weak Boxes (&lt;80%)
+            </button>
+            <button onclick="switchStageView('practice'); setFilterMode('all');" class="glass-btn px-4 py-2 text-xs cursor-pointer">
+              All 50 Items
+            </button>
+          </div>
+        </div>
+        <div id="radar-lenses-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- 3. BOTTOM FLOATING LIQUID GLASS SPATIAL DOCK -->
+  <nav aria-label="Spatial Dock Navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-xl">
+    <div class="spatial-dock px-3 sm:px-5 py-2.5 flex items-center justify-around gap-2">
+      <!-- Dock Item 1: Practice Stage -->
+      <button onclick="switchStageView('practice')" id="dock-practice" class="dock-squircle dock-active flex-1 py-2 px-2 flex flex-col items-center justify-center gap-1 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+        <span class="text-[10px] sm:text-[11px] font-display font-bold tracking-tight">Practice (50)</span>
+      </button>
+
+      <!-- Dock Item 2: 18 Grammar Lenses -->
+      <button onclick="switchStageView('lenses')" id="dock-lenses" class="dock-squircle flex-1 py-2 px-2 flex flex-col items-center justify-center gap-1 text-cobaltInk cursor-pointer">
+        <svg class="w-5 h-5 text-cerulean" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="text-[10px] sm:text-[11px] font-display font-bold tracking-tight">8.1–8.18 Lenses</span>
+      </button>
+
+      <!-- Dock Item 3: Weak-Spot Radar -->
+      <button onclick="switchStageView('radar')" id="dock-radar" class="dock-squircle flex-1 py-2 px-2 flex flex-col items-center justify-center gap-1 text-cobaltInk cursor-pointer">
+        <svg class="w-5 h-5 text-laguna" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>
+        <span class="text-[10px] sm:text-[11px] font-display font-bold tracking-tight">Radar</span>
+      </button>
+
+      <!-- Dock Item 4: Shuffle Sequence -->
+      <button onclick="shuffleDeckSequence()" class="dock-squircle flex-1 py-2 px-2 flex flex-col items-center justify-center gap-1 text-cobaltInk cursor-pointer">
+        <svg class="w-5 h-5 text-cerulean" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <span class="text-[10px] sm:text-[11px] font-display font-bold tracking-tight">Shuffle</span>
+      </button>
+
+      <!-- Dock Item 5: Reset Session -->
+      <button onclick="openResetModal()" class="dock-squircle flex-1 py-2 px-2 flex flex-col items-center justify-center gap-1 text-cobaltInk cursor-pointer">
+        <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        <span class="text-[10px] sm:text-[11px] font-display font-bold tracking-tight">Reset</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- FLOATING CRYSTAL MODAL (50-ITEM MATRIX JUMP / RESET CONFIRMATION) -->
+  <div id="crystal-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeCrystalModal()" class="absolute inset-0 bg-sky-950/30 backdrop-blur-md"></div>
+    <div id="crystal-modal-card" class="relative z-10 w-full max-w-2xl liquid-slab p-6 sm:p-8 max-h-[85vh] overflow-y-auto"></div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. ALL 18 GRAMMAR BOXES FROM UNIT 8 (8.1 THROUGH 8.18)
+     * ============================================================================
+     */
+    const GRAMMAR_BOXES = [
+      {
+        id: "8.1",
+        title: "Infinitives — Overview",
+        summary: "An infinitive is to + base form (e.g., to go). Used after certain verbs, objects, adjectives, 'it' expressions, as subject, for purpose, and after too/enough.",
+        rules: [
+          "Two infinitives connected by and/or usually omit the second 'to': 'I want to make money and help others.'",
+          "Negative infinitive: put 'not' before 'to': 'Carnegie decided not to die rich.'",
+          "Passive infinitive: 'to be + past participle': 'Everyone wants to be given an opportunity.'"
+        ],
+        examples: ["Carnegie wanted to help others.", "He's old enough to help. She's too young to help."]
+      },
+      {
+        id: "8.2",
+        title: "Verbs Followed by an Infinitive",
+        summary: "Certain verbs and modal phrases are followed directly by an infinitive (to + base verb).",
+        rules: [
+          "Verbs: agree, appear, attempt, begin, choose, continue, decide, deserve, expect, forget, hate, hope, intend, learn, like, love, manage, need, offer, plan, prefer, prepare, pretend, promise, refuse, seem, start, try, want, wish.",
+          "Modal phrases: can afford, can't stand, would like + infinitive."
+        ],
+        examples: ["Everyone deserves to have an education.", "Gates and Buffett have managed to persuade over 100 billionaires."]
+      },
+      {
+        id: "8.3",
+        title: "Verb + Object + Infinitive",
+        summary: "These verbs take a noun or object pronoun before the infinitive (never a 'that'-clause with a subject pronoun).",
+        rules: [
+          "Verbs: advise, allow, ask, beg, convince, encourage, expect, force, invite, need, permit, persuade, remind, teach (how), tell, urge, want, would like.",
+          "Common error fix: 'My parents want me to donate' (NOT 'want that I donate')."
+        ],
+        examples: ["He encouraged them to use libraries.", "My parents taught me how to help others."]
+      },
+      {
+        id: "8.4",
+        title: "Causative Verbs",
+        summary: "Causative verbs show one person or thing causes, enables, or allows another to do something.",
+        rules: [
+          "let / make / have + object + BASE FORM (no 'to'): 'This man let children use his library.' / 'No one can make you give.' / 'The teacher had us write an essay.'",
+          "get / persuade / convince + object + INFINITIVE: 'Gates has gotten billionaires to sign.'",
+          "help + object + BASE FORM or INFINITIVE: 'Leslie helps girls (to) improve their lives.'"
+        ],
+        examples: ["Warren Buffett had his children sign the Giving Pledge.", "They allowed me to use half of the money."]
+      },
+      {
+        id: "8.5",
+        title: "Adjective + Infinitive",
+        summary: "Adjectives describing emotional or mental states can be followed directly by an infinitive.",
+        rules: [
+          "Adjectives: afraid, ashamed, delighted, disappointed, eager, glad, happy, lucky, pleased, prepared, proud, ready, sad, sorry, surprised, willing."
+        ],
+        examples: ["I am proud to be a volunteer.", "She was surprised to learn that so few girls finished high school."]
+      },
+      {
+        id: "8.6",
+        title: "Infinitives as Subjects",
+        summary: "An infinitive phrase can be the formal subject, or 'It' can introduce a delayed infinitive subject (more common/informal).",
+        rules: [
+          "Use 'for + noun/object pronoun' to give the infinitive a specific subject: 'It was important for Joyce to help others.' (NOT 'to Joyce').",
+          "After 'cost + money' and 'take + time', do NOT put 'to' before the indirect object: 'It cost her very little to make cards.' / 'It took him 20 hours.'"
+        ],
+        examples: ["To give money away is a nice thing to do.", "It's important to help other people."]
+      },
+      {
+        id: "8.7",
+        title: "Infinitives to Show Purpose",
+        summary: "'In order to' or 'to' + base form answers Why? or What for?",
+        rules: [
+          "Never use 'for + verb' to express purpose: 'Carnegie worked hard to build libraries' (NOT 'for build').",
+          "If the purpose phrase comes first, use a comma: 'In order to raise money, Joyce sold cards.'"
+        ],
+        examples: ["Joyce sold cards in order to raise money.", "She started making cards to help kids with cancer."]
+      },
+      {
+        id: "8.8",
+        title: "Infinitives with Too and Enough",
+        summary: "'Too' shows excess (negative result); 'enough' shows sufficiency.",
+        rules: [
+          "too + adjective/adverb + infinitive: 'You are never too young to help others.'",
+          "too much + noncount noun + infinitive / too many + plural count noun + infinitive.",
+          "adjective/adverb + enough + infinitive: 'I'm not talented enough to design a card.'",
+          "enough + noun + infinitive: 'I have enough time to volunteer.'"
+        ],
+        examples: ["Natzke thought these girls were too young to get married.", "Carnegie had enough money to build libraries."]
+      },
+      {
+        id: "8.9",
+        title: "Gerunds — Overview",
+        summary: "A gerund is verb + -ing used as a noun (subject, object of verb, or object of preposition).",
+        rules: [
+          "Negative gerund: 'not' + gerund: 'Not finishing high school limits job possibilities.'",
+          "Passive gerund: 'being + past participle': 'We appreciate being given an education.'",
+          "A gerund subject always takes a singular verb: 'Helping others gives a person pleasure.'"
+        ],
+        examples: ["Contributing money is one way to help.", "Dawson insisted on giving away his money."]
+      },
+      {
+        id: "8.10",
+        title: "Gerunds as Subjects",
+        summary: "A gerund or gerund phrase can act as the subject of a sentence and always requires a singular verb.",
+        rules: [
+          "Never use a base verb as a subject: 'Helping others makes me feel good' (NOT 'Help others makes...')."
+        ],
+        examples: ["Volunteering is enjoyable for Stonesifer.", "Ending childhood hunger is Stonesifer's goal."]
+      },
+      {
+        id: "8.11",
+        title: "Gerunds after Prepositions and Nouns",
+        summary: "Prepositions are always followed by a gerund (never an infinitive), and certain noun expressions take a gerund.",
+        rules: [
+          "Verb/Adjective + preposition + gerund: 'believed in helping', 'famous for building'.",
+          "Noun expressions + gerund: have a difficult/hard time, have fun/trouble/satisfaction/experience/a problem, spend time/money + gerund."
+        ],
+        examples: ["Dawson didn't spend money going on vacations.", "Stonesifer has satisfaction helping others."]
+      },
+      {
+        id: "8.12",
+        title: "Prepositions after Verbs, Nouns, and Adjectives",
+        summary: "Memorize key preposition pairings—especially phrases where 'to' is a preposition followed by a gerund!",
+        rules: [
+          "Verb + prep: care/complain/dream/forget/talk/think/worry ABOUT; adjust TO, look forward TO (+ gerund); depend/insist/plan ON; believe/succeed IN.",
+          "Verb + obj + prep: accuse/suspect OF; apologize/blame/forgive/thank FOR; keep/prevent/prohibit/stop FROM; warn ABOUT.",
+          "Noun + prep: in danger/favor OF; need/reason/excuse FOR.",
+          "Adj + prep: afraid/capable/guilty/proud/tired OF; concerned/excited/upset/worried ABOUT; responsible/famous FOR; grateful to... FOR; good/successful AT; accustomed/used TO (+ gerund); interested IN."
+        ],
+        examples: ["I look forward to getting a volunteer job.", "No one could stop Dawson from giving away his money."]
+      },
+      {
+        id: "8.13",
+        title: "Verbs Followed by Gerunds",
+        summary: "Many verbs and 'go' recreational expressions take a gerund directly.",
+        rules: [
+          "Verbs: admit, advise, appreciate, avoid, begin, can't help, can't stand, consider, continue, delay, deny, discuss, dislike, enjoy, finish, follow, hate, imagine, keep (on), like, love, mind, miss, permit, postpone, practice, prefer, put off, quit, recommend, resent, risk, start, stop, suggest, try.",
+          "Go + gerund: go fishing, go hiking, go camping, go shopping, go swimming, go jogging, go sightseeing."
+        ],
+        examples: ["Dawson enjoyed giving money away.", "She doesn't mind working long hours without pay."]
+      },
+      {
+        id: "8.14",
+        title: "Verbs Followed by a Gerund or Infinitive (Same Meaning)",
+        summary: "A small group of verbs can be followed by either a gerund or an infinitive with NO difference in meaning.",
+        rules: [
+          "Verbs: begin, can't stand, continue, hate, like, love, prefer, start."
+        ],
+        examples: ["Dawson liked giving money away. = He liked to give money away.", "He started working in 1940. = He started to work in 1940."]
+      },
+      {
+        id: "8.15",
+        title: "Gerund or Infinitive as Subject",
+        summary: "Either a gerund phrase or an infinitive (or delayed It + infinitive) can serve as subject with no difference in meaning.",
+        rules: [
+          "Helping others makes me feel good. = To help others makes me feel good. = It makes me feel good to help others."
+        ],
+        examples: ["Going to college is expensive in the U.S.", "It costs a lot of money to go to college."]
+      },
+      {
+        id: "8.16",
+        title: "Gerund or Infinitive after a Verb: Differences in Meaning",
+        summary: "Stop, remember, and try change meaning dramatically depending on whether a gerund or infinitive follows.",
+        rules: [
+          "stop + gerund = quit/discontinue an activity ('He didn't stop working until his 80s').",
+          "stop + infinitive = pause one activity in order to start another ('Stop to rest when you get tired').",
+          "remember + gerund = recall a past event ('I remember telling you last week').",
+          "remember + infinitive = remember a duty and then do it ('Remember to use sunscreen').",
+          "try + gerund = experiment with a new method ('I tried using a mountain bike').",
+          "try + infinitive = make an effort/attempt ('Joyce tried to sell her cards')."
+        ],
+        examples: ["Dawson stopped school to get a job.", "Always remember to help other people."]
+      },
+      {
+        id: "8.17",
+        title: "Used To / Be Used To / Get Used To",
+        summary: "Do not confuse past habits ('used to + base') with being/becoming accustomed ('be/get used to + gerund/noun').",
+        rules: [
+          "used to + base form = discontinued past habit. Negative: 'didn't use to' (drop the -d).",
+          "be used to + gerund/noun = be accustomed to (present/past normal custom). Keep the -d in negative: 'isn't used to'.",
+          "get used to + gerund/noun = become accustomed to (process of adapting)."
+        ],
+        examples: ["Mimi used to own a 10-speed bike.", "Mimi is used to riding on flat land, so she had to get used to riding in the mountains."]
+      },
+      {
+        id: "8.18",
+        title: "Sense-Perception Verbs",
+        summary: "After hear, listen, feel, smell, see, watch, observe + object, use base form for completed actions or -ing for actions in progress.",
+        rules: [
+          "Base form (no 'to') = indicates completion of the action: 'Dan Pallotta saw many people die of AIDS.'",
+          "-ing form = shows the action is sensed while in progress: 'I saw some teenagers volunteering in the park.'"
+        ],
+        examples: ["I heard you talk about the Giving Pledge.", "We saw a small boy walking alone on the street."]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 2. 50 CURATED EXAM ITEMS COVERING ALL 18 GRAMMAR BOXES (8.1 - 8.18)
+     * ============================================================================
+     */
+    const QUESTIONS = [
+      // --- 8.1 Infinitives Overview ---
+      {
+        id: 1, box: "8.1", type: "mc", context: "Andrew Carnegie",
+        instruction: "Choose the correct negative infinitive form.",
+        question: "After reading Andrew Carnegie's book, the young entrepreneur decided _______ rich.",
+        options: ["not to die", "to not die", "not dying", "don't to die"],
+        answer: "not to die",
+        explanation: "Rule 8.1 (Note 2): Place 'not' directly before 'to' to form a negative infinitive ('decided not to die rich')."
+      },
+      {
+        id: 2, box: "8.1", type: "mc", context: "Unit 8 Overview",
+        instruction: "Select the correct passive infinitive.",
+        question: "Everyone wants _______ an equal opportunity to succeed in life.",
+        options: ["to be given", "to give", "being given", "to be giving"],
+        answer: "to be given",
+        explanation: "Rule 8.1 (Note 3): For a passive infinitive, use 'to be + past participle' ('wants to be given')."
+      },
+      {
+        id: 3, box: "8.1", type: "fill", context: "Parallel Infinitives",
+        instruction: "Type the missing verb form. (When two infinitives are connected by 'and' or 'or', the second 'to' is usually omitted.)",
+        question: "You can choose to volunteer your time or _______ money to local charities.",
+        clue: "Base verb: donate",
+        accepted: ["donate", "to donate"],
+        displayAnswer: "donate",
+        explanation: "Rule 8.1 (Note 1): In a sentence with two infinitives connected by 'and' or 'or', the second 'to' is usually omitted."
+      },
+
+      // --- 8.2 Verbs Followed by an Infinitive ---
+      {
+        id: 4, box: "8.2", type: "fill", context: "The Giving Pledge",
+        instruction: "Complete the sentence with the infinitive form of the verb given.",
+        question: "Bill Gates and Warren Buffett have managed _______ over 100 American billionaires to sign the Giving Pledge.",
+        clue: "Verb: persuade",
+        accepted: ["to persuade"],
+        displayAnswer: "to persuade",
+        explanation: "Rule 8.2: The verb 'manage' is followed directly by an infinitive ('managed to persuade')."
+      },
+      {
+        id: 5, box: "8.2", type: "mc", context: "Pierre Omidyar / eBay",
+        instruction: "Choose the correct verb form.",
+        question: "Pierre Omidyar of eBay has promised _______ at least half of his wealth to charity.",
+        options: ["to give away", "giving away", "give away", "to giving away"],
+        answer: "to give away",
+        explanation: "Rule 8.2: 'Promise' is followed by an infinitive ('promised to give away')."
+      },
+      {
+        id: 6, box: "8.2", type: "fill", context: "Andrew Carnegie",
+        instruction: "Complete the sentence with the infinitive form of the verb given.",
+        question: "Andrew Carnegie's parents hoped _______ in the United States for better economic opportunities.",
+        clue: "Verb: start over",
+        accepted: ["to start over"],
+        displayAnswer: "to start over",
+        explanation: "Rule 8.2: 'Hope' is followed by an infinitive ('hoped to start over')."
+      },
+
+      // --- 8.3 Verb + Object + Infinitive ---
+      {
+        id: 7, box: "8.3", type: "mc", context: "Andrew Carnegie",
+        instruction: "Choose the correct object + infinitive structure.",
+        question: "When Andrew was 13 years old, his mother persuaded _______ Scotland for America.",
+        options: ["his father to leave", "that his father leave", "his father leaving", "to his father leave"],
+        answer: "his father to leave",
+        explanation: "Rule 8.3: 'Persuade' follows the pattern Verb + Object + Infinitive ('persuaded his father to leave')."
+      },
+      {
+        id: 8, box: "8.3", type: "transform", context: "Exercise 6: Imperative Transformation",
+        instruction: "Rewrite the imperative as an indirect statement using 'expected' + object pronoun + infinitive.",
+        question: "My parents always said to me, \"Help others.\" → They _______ others.",
+        clue: "3 words starting with: expected",
+        accepted: ["expected me to help"],
+        displayAnswer: "expected me to help",
+        explanation: "Rule 8.3: 'Expect' takes an object pronoun ('me') followed by the infinitive ('to help')."
+      },
+      {
+        id: 9, box: "8.3", type: "fill", context: "Expanding Lives (Leslie Natzke)",
+        instruction: "Fill in the blank with the object pronoun 'them' + the infinitive of the verb given.",
+        question: "Leslie Natzke brings teenage girls from Niger to Chicago because she wants _______ to college.",
+        clue: "Object + Verb: them / go",
+        accepted: ["them to go"],
+        displayAnswer: "them to go",
+        explanation: "Rule 8.3: 'Want' + object pronoun + infinitive ('wants them to go')."
+      },
+
+      // --- 8.4 Causative Verbs ---
+      {
+        id: 10, box: "8.4", type: "mc", context: "Andrew Carnegie's Childhood",
+        instruction: "Select the correct verb form after the causative verb 'let'.",
+        question: "In Pittsburgh, Carnegie met a generous man who let working boys _______ his small library.",
+        options: ["use", "to use", "using", "used"],
+        answer: "use",
+        explanation: "Rule 8.4: Causative 'let' is followed by an object + BASE FORM without 'to' ('let working boys use')."
+      },
+      {
+        id: 11, box: "8.4", type: "fill", context: "Public Radio Volunteering",
+        instruction: "Fill in the blank with the base form or infinitive of the verb given.",
+        question: "During the fundraising drive, the radio station managers have us _______ the phones when listeners call.",
+        clue: "Verb: answer",
+        accepted: ["answer"],
+        displayAnswer: "answer",
+        explanation: "Rule 8.4: Causative 'have' (meaning assign a task) takes an object + BASE FORM ('have us answer')."
+      },
+      {
+        id: 12, box: "8.4", type: "mc", context: "Matel Dawson",
+        instruction: "Choose the correct form after causative 'make'.",
+        question: "Giving to charity makes me _______ good about helping students succeed.",
+        options: ["feel", "to feel", "feeling", "felt"],
+        answer: "feel",
+        explanation: "Rule 8.4: Causative 'make' is followed by an object + BASE FORM ('makes me feel')."
+      },
+      {
+        id: 13, box: "8.4", type: "fill", context: "Expanding Lives",
+        instruction: "Fill in the blank with the appropriate verb form after 'help'.",
+        question: "Leslie Natzke helps teenage girls from Niger _______ their lives through education.",
+        clue: "Verb: improve",
+        accepted: ["improve", "to improve"],
+        displayAnswer: "improve (or to improve)",
+        explanation: "Rule 8.4: After 'help + object', either the base form ('improve') or the infinitive ('to improve') is grammatically correct."
+      },
+
+      // --- 8.5 Adjective + Infinitive ---
+      {
+        id: 14, box: "8.5", type: "fill", context: "Peace Corps in Niger",
+        instruction: "Complete the sentence with the infinitive form of the verb given.",
+        question: "When Leslie Natzke arrived in Niger, she was surprised _______ that so few girls finished high school.",
+        clue: "Verb: learn",
+        accepted: ["to learn"],
+        displayAnswer: "to learn",
+        explanation: "Rule 8.5: Emotional/mental state adjectives like 'surprised' are followed by an infinitive ('surprised to learn')."
+      },
+      {
+        id: 15, box: "8.5", type: "mc", context: "Food Delivery Volunteer",
+        instruction: "Choose the correct form after the adjective 'willing'.",
+        question: "Are you willing _______ your time on the weekends to deliver meals to families in need?",
+        options: ["to donate", "donating", "donate", "for donating"],
+        answer: "to donate",
+        explanation: "Rule 8.5: 'Willing' is followed by an infinitive ('willing to donate')."
+      },
+      {
+        id: 16, box: "8.5", type: "fill", context: "Andrew Carnegie",
+        instruction: "Complete the sentence with the infinitive of the verb given.",
+        question: "Young Andrew Carnegie was eager _______ and learn as much as he could from the library.",
+        clue: "Verb: read",
+        accepted: ["to read"],
+        displayAnswer: "to read",
+        explanation: "Rule 8.5: 'Eager' is followed by an infinitive ('eager to read')."
+      },
+
+      // --- 8.6 Infinitives as Subjects ---
+      {
+        id: 17, box: "8.6", type: "transform", context: "Exercise 14: Delayed Infinitive Subject",
+        instruction: "Rewrite this formal statement to start with \"It's\" (delayed infinitive subject).",
+        question: "To raise money for charity is a good thing. → _______ for charity.",
+        clue: "Begin with: It's a good thing",
+        accepted: ["it's a good thing to raise money", "it is a good thing to raise money"],
+        displayAnswer: "It's a good thing to raise money",
+        explanation: "Rule 8.6: Using 'It' at the beginning with a delayed infinitive ('It's a good thing to raise money...') sounds natural and less formal."
+      },
+      {
+        id: 18, box: "8.6", type: "mc", context: "Joyce Koenig's Art Studio",
+        instruction: "Choose the correct preposition to give the infinitive a specific subject.",
+        question: "It wasn't possible _______ Joyce to make thousands of handmade cards all alone.",
+        options: ["for", "to", "of", "with"],
+        answer: "for",
+        explanation: "Rule 8.6: Use 'for + object' ('for Joyce') to give an infinitive a specific subject—never 'to Joyce'."
+      },
+      {
+        id: 19, box: "8.6", type: "mc", context: "From Grammar to Writing — Editing Rule 4",
+        instruction: "Select the grammatically correct sentence with 'cost' and an indirect object.",
+        question: "Which sentence is grammatically accurate?",
+        options: [
+          "It costs Leslie $5,000 to bring a girl to the U.S. from Niger.",
+          "It costs to Leslie $5,000 to bring a girl to the U.S. from Niger.",
+          "It costs for Leslie $5,000 bringing a girl to the U.S. from Niger.",
+          "It cost to Leslie $5,000 bring a girl to the U.S. from Niger."
+        ],
+        answer: "It costs Leslie $5,000 to bring a girl to the U.S. from Niger.",
+        explanation: "Rule 8.6 / Editing Advice #4: Do NOT put 'to' between 'cost' or 'take' and the indirect object ('costs Leslie', NOT 'costs to Leslie')."
+      },
+
+      // --- 8.7 Infinitives to Show Purpose ---
+      {
+        id: 20, box: "8.7", type: "mc", context: "Crafty Ways to Contribute",
+        instruction: "Choose the correct structure to express purpose.",
+        question: "Joyce Koenig started making and selling beautiful handmade cards _______ money for children with cancer.",
+        options: ["in order to raise", "for raise", "in order raising", "for to raise"],
+        answer: "in order to raise",
+        explanation: "Rule 8.7: Use 'in order to + base verb' (or 'to + base verb') to show purpose—never 'for + base verb'."
+      },
+      {
+        id: 21, box: "8.7", type: "fill", context: "Andrew Carnegie",
+        instruction: "Fill in the blank with the infinitive of purpose using the verb given.",
+        question: "Carnegie worked hard and invested wisely _______ free public libraries all over the world.",
+        clue: "Verb: build",
+        accepted: ["to build", "in order to build"],
+        displayAnswer: "to build (or in order to build)",
+        explanation: "Rule 8.7 / Editing Advice #6: Use 'to + base form' ('to build'), not 'for build', to show purpose."
+      },
+
+      // --- 8.8 Infinitives with Too and Enough ---
+      {
+        id: 22, box: "8.8", type: "mc", context: "Expanding Lives",
+        instruction: "Choose the correct pattern with 'too' + adjective + infinitive.",
+        question: "Leslie Natzke believed that 13-year-old girls in Niger were _______ married.",
+        options: ["too young to get", "young too to get", "enough young to get", "too young getting"],
+        answer: "too young to get",
+        explanation: "Rule 8.8: Pattern is 'too + adjective + infinitive' ('too young to get married')."
+      },
+      {
+        id: 23, box: "8.8", type: "fill", context: "Exercise 16: Card Project",
+        instruction: "Put the words in the correct order and add 'to' where necessary.",
+        question: "I'd really like to help at your studio, but I'm _______ you at this time.",
+        clue: "Words: busy / too / help",
+        accepted: ["too busy to help"],
+        displayAnswer: "too busy to help",
+        explanation: "Rule 8.8: 'too + adjective + infinitive' → 'too busy to help'."
+      },
+      {
+        id: 24, box: "8.8", type: "mc", context: "Exercise 17: Park Cleanup",
+        instruction: "Choose between 'too', 'too much', 'too many', and 'enough'.",
+        question: "I can't volunteer at the park today because I have _______ things to do.",
+        options: ["too many", "too much", "enough", "too"],
+        answer: "too many",
+        explanation: "Rule 8.8: 'Things' is a plural count noun, so we use 'too many + plural count noun + infinitive'."
+      },
+      {
+        id: 25, box: "8.8", type: "fill", context: "Exercise 16: Buying Cards",
+        instruction: "Put the words in the correct order and add 'to' where necessary.",
+        question: "Your handmade cards are so inexpensive! I have _______ five cards right now.",
+        clue: "Words: money / enough / buy",
+        accepted: ["enough money to buy"],
+        displayAnswer: "enough money to buy",
+        explanation: "Rule 8.8: 'Enough' comes BEFORE a noun ('enough money to buy'), whereas it comes AFTER an adjective ('talented enough')."
+      },
+
+      // --- 8.9 Gerunds Overview ---
+      {
+        id: 26, box: "8.9", type: "mc", context: "Matel Dawson",
+        instruction: "Choose the correct negative gerund subject.",
+        question: "_______ high school limits job possibilities, which is why Matel Dawson funded college scholarships.",
+        options: ["Not finishing", "To not finishing", "No finish", "Not to finishing"],
+        answer: "Not finishing",
+        explanation: "Rule 8.9 (Note 1): To make a gerund negative, place 'not' directly before the gerund ('Not finishing')."
+      },
+      {
+        id: 27, box: "8.9", type: "mc", context: "Unit 8 Summary",
+        instruction: "Select the correct passive gerund form.",
+        question: "The scholarship recipients truly appreciate _______ the opportunity to attend university.",
+        options: ["being given", "to be giving", "having give", "be given"],
+        answer: "being given",
+        explanation: "Rule 8.9 (Note 2): A passive gerund is formed with 'being + past participle' ('appreciate being given')."
+      },
+
+      // --- 8.10 Gerunds as Subjects ---
+      {
+        id: 28, box: "8.10", type: "fill", context: "Patty Stonesifer / Martha's Table",
+        instruction: "Complete the sentence with a gerund subject using the verb given.",
+        question: "_______ at Martha's Table in Washington, DC gives Patty Stonesifer deep personal satisfaction.",
+        clue: "Verb: volunteer",
+        accepted: ["volunteering"],
+        displayAnswer: "Volunteering",
+        explanation: "Rule 8.10: A gerund ('Volunteering') acts as a singular subject and takes a singular verb ('gives')."
+      },
+      {
+        id: 29, box: "8.10", type: "mc", context: "Matel Dawson",
+        instruction: "Choose the correct singular verb after a gerund phrase subject.",
+        question: "Helping less fortunate students get a college degree _______ Matel Dawson feel happy.",
+        options: ["made", "make", "were making", "have made"],
+        answer: "made",
+        explanation: "Rule 8.10: Even when a gerund phrase contains a plural noun ('students'), the gerund subject ('Helping') is singular and takes a singular verb ('made')."
+      },
+
+      // --- 8.11 Gerunds after Prepositions and Nouns ---
+      {
+        id: 30, box: "8.11", type: "fill", context: "Matel Dawson",
+        instruction: "Complete the expression 'spend money + gerund' using the verb given.",
+        question: "Even after becoming a millionaire, Dawson didn't spend money _______ on fancy vacations.",
+        clue: "Verb: go",
+        accepted: ["going"],
+        displayAnswer: "going",
+        explanation: "Rule 8.11: Expressions like 'spend time' and 'spend money' are followed directly by a gerund ('spend money going')."
+      },
+      {
+        id: 31, box: "8.11", type: "mc", context: "Joyce Koenig",
+        instruction: "Select the correct gerund after 'spent a lot of time'.",
+        question: "Joyce Koenig spent a lot of time _______ and selling greeting cards at local art fairs.",
+        options: ["making", "to make", "make", "for making"],
+        answer: "making",
+        explanation: "Rule 8.11: 'Spend time' is followed by a gerund ('spent a lot of time making')."
+      },
+
+      // --- 8.12 Prepositions after Verbs, Nouns, and Adjectives ---
+      {
+        id: 32, box: "8.12", type: "mc", context: "Matel Dawson",
+        instruction: "Choose the correct preposition + gerund combination.",
+        question: "Why did Matel Dawson insist _______ away more than $1 million of his hard-earned money?",
+        options: ["on giving", "to give", "in giving", "for give"],
+        answer: "on giving",
+        explanation: "Rule 8.12: The verb 'insist' pairs with the preposition 'on', followed by a gerund ('insist on giving')."
+      },
+      {
+        id: 33, box: "8.12", type: "fill", context: "Unit 8 Prepositions",
+        instruction: "Fill in the blank with the correct gerund after 'look forward to'.",
+        question: "I look forward to _______ my new volunteer position at the community food bank next week.",
+        clue: "Verb: start",
+        accepted: ["starting"],
+        displayAnswer: "starting",
+        explanation: "Rule 8.12 (Note 3): In 'look forward to', 'to' is a preposition, NOT part of an infinitive—so it must be followed by a gerund ('starting')."
+      },
+      {
+        id: 34, box: "8.12", type: "fill", context: "Exercise 23: Retirement & Gardening",
+        instruction: "Fill in the blank with the correct preposition AND the gerund of the verb given.",
+        question: "My father is very interested _______ at the Botanical Gardens after he retires next month.",
+        clue: "Preposition + Verb: volunteer",
+        accepted: ["in volunteering"],
+        displayAnswer: "in volunteering",
+        explanation: "Rule 8.12: Adjective 'interested' + preposition 'in' + gerund ('interested in volunteering')."
+      },
+      {
+        id: 35, box: "8.12", type: "mc", context: "Matel Dawson",
+        instruction: "Choose the correct preposition + gerund phrase.",
+        question: "No one could stop Matel Dawson _______ away his savings to help college students.",
+        options: ["from giving", "to give", "of giving", "for giving"],
+        answer: "from giving",
+        explanation: "Rule 8.12: 'Stop + object + from + gerund' ('stop Dawson from giving')."
+      },
+
+      // --- 8.13 Verbs Followed by Gerunds ---
+      {
+        id: 36, box: "8.13", type: "fill", context: "Patty Stonesifer",
+        instruction: "Complete the sentence with the gerund of the verb given.",
+        question: "Patty Stonesifer doesn't mind _______ long hours at Martha's Table without a high salary.",
+        clue: "Verb: work",
+        accepted: ["working"],
+        displayAnswer: "working",
+        explanation: "Rule 8.13: 'Mind' ('doesn't mind') is always followed by a gerund ('mind working')."
+      },
+      {
+        id: 37, box: "8.13", type: "mc", context: "Expanding Lives Summer Activities",
+        instruction: "Choose the correct 'go + gerund' recreational expression.",
+        question: "Because Chicago is hot in the summer, Leslie Natzke sometimes takes the girls to go _______ in Lake Michigan.",
+        options: ["swimming", "to swim", "swim", "for swimming"],
+        answer: "swimming",
+        explanation: "Rule 8.13: 'Go + gerund' is used for recreational activities ('go swimming')."
+      },
+      {
+        id: 38, box: "8.13", type: "mc", context: "Unit 8 Verbs + Gerund",
+        instruction: "Choose the correct verb form after 'can't help'.",
+        question: "When I read stories about children going hungry, I can't help _______ sad.",
+        options: ["feeling", "to feel", "feel", "felt"],
+        answer: "feeling",
+        explanation: "Rule 8.13 (Note 2): 'Can't help' (meaning unable to stop oneself) is followed by a gerund ('can't help feeling')."
+      },
+
+      // --- 8.14 Verbs Followed by a Gerund or Infinitive (No Difference in Meaning) ---
+      {
+        id: 39, box: "8.14", type: "tf", context: "Matel Dawson",
+        instruction: "Determine whether these two sentences express the SAME meaning.",
+        question: "Sentence A: \"Matel Dawson continued driving his old car after he became rich.\"\nSentence B: \"Matel Dawson continued to drive his old car after he became rich.\"\n\nDo Sentence A and Sentence B have the exact same meaning?",
+        options: ["Same Meaning (True)", "Different Meaning (False)"],
+        answer: "Same Meaning (True)",
+        explanation: "Rule 8.14: 'Continue' (along with begin, start, like, love, hate, prefer, can't stand) can take either a gerund or an infinitive with NO difference in meaning."
+      },
+      {
+        id: 40, box: "8.14", type: "mc", context: "Exercise 26: Summer Jobs",
+        instruction: "Which option is grammatically valid after 'can't stand'?",
+        question: "I can't stand _______ indoors all day; I prefer working outdoors.",
+        options: ["both 'being' and 'to be'", "only 'being'", "only 'to be'", "neither 'being' nor 'to be'"],
+        answer: "both 'being' and 'to be'",
+        explanation: "Rule 8.14: 'Can't stand' is followed by either a gerund ('being') or an infinitive ('to be') with no difference in meaning."
+      },
+
+      // --- 8.15 Gerund or Infinitive as Subject ---
+      {
+        id: 41, box: "8.15", type: "transform", context: "Exercise 27: Gerund Phrase as Subject",
+        instruction: "Transform this delayed-infinitive sentence so that it begins with a gerund phrase.",
+        question: "It is wonderful to help others. → _______ is wonderful.",
+        clue: "2 words",
+        accepted: ["helping others"],
+        displayAnswer: "Helping others",
+        explanation: "Rule 8.15: 'It is wonderful to help others' has the exact same meaning as 'Helping others is wonderful.'"
+      },
+
+      // --- 8.16 Gerund or Infinitive after a Verb: Differences in Meaning ---
+      {
+        id: 42, box: "8.16", type: "mc", context: "Exercise 28: Road Trip to California",
+        instruction: "Choose the form that means 'pause one activity in order to start another'.",
+        question: "Driving to California is a long trip. If you get tired, you should stop _______ at a rest area.",
+        options: ["to rest", "resting", "rest", "for resting"],
+        answer: "to rest",
+        explanation: "Rule 8.16: 'Stop + infinitive' ('stop to rest') means to stop driving in order to rest. ('Stop resting' would mean quit resting!)"
+      },
+      {
+        id: 43, box: "8.16", type: "mc", context: "Exercise 28: Mother's Advice",
+        instruction: "Choose the form that means 'remember a responsibility and then do it'.",
+        question: "You'll be working outdoors in the forest all day. Remember _______ sunscreen!",
+        options: ["to use", "using", "use", "used"],
+        answer: "to use",
+        explanation: "Rule 8.16: 'Remember + infinitive' ('Remember to use') means don't forget to do a future/necessary action."
+      },
+      {
+        id: 44, box: "8.16", type: "fill", context: "Exercise 28: Voicemail & Texting",
+        instruction: "Fill in the blank with the gerund or infinitive of 'text' (meaning experimenting with a different method).",
+        question: "I tried leaving a voicemail, but your mailbox was full. So then I tried _______ you.",
+        clue: "Verb: text",
+        accepted: ["texting"],
+        displayAnswer: "texting",
+        explanation: "Rule 8.16: 'Try + gerund' ('tried texting') means experimenting with a different method after the first method failed."
+      },
+
+      // --- 8.17 Used To / Be Used To / Get Used To ---
+      {
+        id: 45, box: "8.17", type: "mc", context: "Cycling for a Cause (Mimi Gordon)",
+        instruction: "Choose the correct form to show a discontinued past habit.",
+        question: "Before buying her 24-speed mountain bike, Mimi _______ just a 10-speed road bike.",
+        options: ["used to own", "was used to owning", "used to owning", "got used to own"],
+        answer: "used to own",
+        explanation: "Rule 8.17: 'Used to + base form' ('used to own') describes a past situation/habit that is no longer true."
+      },
+      {
+        id: 46, box: "8.17", type: "fill", context: "Exercise 31: Alaska AIDS Bike Ride",
+        instruction: "Fill in the blank with the correct form of 'use' in the negative past.",
+        question: "Before doing the Alaska bike ride, I didn't _______ to think that one person could make a difference.",
+        clue: "Verb: use",
+        accepted: ["use"],
+        displayAnswer: "use",
+        explanation: "Rule 8.17: In the negative ('didn't use to'), we omit the '-d' from 'use'."
+      },
+      {
+        id: 47, box: "8.17", type: "mc", context: "Cycling in Alaska",
+        instruction: "Choose the correct form after 'couldn't get used to'.",
+        question: "Mimi lived in flat, warm Chicago, so at first some riders couldn't get used to _______ in the freezing Alaskan wind.",
+        options: ["riding", "ride", "to ride", "rode"],
+        answer: "riding",
+        explanation: "Rule 8.17: In 'get used to', 'to' is a preposition, so it is followed by a gerund or noun ('get used to riding')."
+      },
+
+      // --- 8.18 Sense-Perception Verbs & Part 2 Editing Practice ---
+      {
+        id: 48, box: "8.18", type: "mc", context: "Dan Pallotta / AIDS Bike Ride",
+        instruction: "Choose the correct form after the sense-perception verb 'saw'.",
+        question: "In 1994, Dan Pallotta saw many people around him _______ of AIDS and decided to organize a charity ride.",
+        options: ["die", "to die", "died", "to dying"],
+        answer: "die",
+        explanation: "Rule 8.18 / Editing Advice #12: After sense-perception verbs (see, hear, watch, feel), use the base form (without 'to') for a completed event, or -ing for an action in progress—NEVER an infinitive ('to die')."
+      },
+      {
+        id: 49, box: "8.18", type: "fill", context: "Exercise 32: Helping a Lost Boy",
+        instruction: "Fill in the blank with the base form or -ing form of the verb given.",
+        question: "On our way to a birthday party, my father and I saw a small boy _______ alone on the street.",
+        clue: "Verb: walk",
+        accepted: ["walking", "walk"],
+        displayAnswer: "walking (or walk)",
+        explanation: "Rule 8.18: Sense-perception verb 'saw' + object takes '-ing' ('walking') to show an action in progress (or base 'walk')."
+      },
+      {
+        id: 50, box: "8.12", type: "transform", context: "Part 2 Editing Practice (Page 39)",
+        instruction: "Correct the grammatical error in this sentence from Unit 8 Editing Practice.",
+        question: "Error: \"My daughter is now thinking about become a nurse, too.\"\nType the corrected 3-word phrase (preposition + gerund + article):",
+        clue: "Fix: about become a",
+        accepted: ["about becoming a"],
+        displayAnswer: "about becoming a",
+        explanation: "Rule 8.12 / Editing Advice #10: Always use a gerund—not a base verb or infinitive—after a preposition ('thinking about becoming a nurse')."
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 3. STATE MANAGEMENT & FISHER-YATES RANDOMIZATION ENGINE
+     * ============================================================================
+     */
+    const STORAGE_KEY = "unit8_liquid_glass_esl_2026_v1";
+
+    let state = {
+      activeStage: "practice", // 'practice' | 'lenses' | 'radar'
+      deckOrder: QUESTIONS.map(q => q.id),
+      filteredIds: QUESTIONS.map(q => q.id),
+      currentIdx: 0,
+      filterMode: "all", // 'all' | 'unmastered' | 'bookmarked' | 'weak' | 'box'
+      selectedBox: "ALL",
+      progress: {},
+      streak: 0,
+      currentShuffledOptions: [],
+      selectedOptionIdx: null,
+      submitted: false
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.progress) state.progress = parsed.progress;
+          if (typeof parsed.streak === "number") state.streak = parsed.streak;
+        }
+      } catch (e) {
+        console.warn("Storage unavailable:", e);
+      }
+      QUESTIONS.forEach(q => {
+        if (!state.progress[q.id]) {
+          state.progress[q.id] = { status: "unanswered", attempts: 0, bookmarked: false };
+        }
+      });
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          progress: state.progress,
+          streak: state.streak
+        }));
+      } catch (e) {
+        console.warn("Save failed:", e);
+      }
+    }
+
+    // Unbiased Fisher-Yates shuffle to eliminate multiple-choice positional patterns
+    function fisherYates(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getActiveQuestion() {
+      const id = state.filteredIds[state.currentIdx];
+      return QUESTIONS.find(q => q.id === id) || QUESTIONS[0];
+    }
+
+    /**
+     * ============================================================================
+     * 4. SPATIAL DOCK VIEW SWITCHING
+     * ============================================================================
+     */
+    function switchStageView(viewName) {
+      state.activeStage = viewName;
+      document.getElementById("view-practice").classList.toggle("hidden", viewName !== "practice");
+      document.getElementById("view-lenses").classList.toggle("hidden", viewName !== "lenses");
+      document.getElementById("view-radar").classList.toggle("hidden", viewName !== "radar");
+
+      ["practice", "lenses", "radar"].forEach(name => {
+        const btn = document.getElementById(`dock-${name}`);
+        if (!btn) return;
+        if (name === viewName) {
+          btn.classList.add("dock-active");
+          btn.classList.remove("text-cobaltInk");
+        } else {
+          btn.classList.remove("dock-active");
+          btn.classList.add("text-cobaltInk");
+        }
+      });
+
+      if (viewName === "lenses") renderGrammarLenses();
+      if (viewName === "radar") renderRadarGrid();
+    }
+
+    /**
+     * ============================================================================
+     * 5. FILTERING, SHUFFLING & NAVIGATION
+     * ============================================================================
+     */
+    function computeBoxAnalytics() {
+      const map = {};
+      GRAMMAR_BOXES.forEach(b => {
+        map[b.id] = { total: 0, mastered: 0, attempted: 0, accuracy: null };
+      });
+      QUESTIONS.forEach(q => {
+        const st = state.progress[q.id];
+        map[q.box].total += 1;
+        if (st.status === "mastered") map[q.box].mastered += 1;
+        if (st.attempts > 0) map[q.box].attempted += 1;
+      });
+      Object.keys(map).forEach(k => {
+        if (map[k].attempted > 0) {
+          map[k].accuracy = Math.round((map[k].mastered / map[k].attempted) * 100);
+        }
+      });
+      return map;
+    }
+
+    function applyFilter(preserveId = null) {
+      const analytics = computeBoxAnalytics();
+      let ids = [...state.deckOrder];
+
+      if (state.filterMode === "unmastered") {
+        ids = ids.filter(id => state.progress[id].status !== "mastered");
+      } else if (state.filterMode === "bookmarked") {
+        ids = ids.filter(id => state.progress[id].bookmarked);
+      } else if (state.filterMode === "weak") {
+        ids = ids.filter(id => {
+          const q = QUESTIONS.find(item => item.id === id);
+          const st = state.progress[id];
+          const bStat = analytics[q.box];
+          return st.status === "wrong" || (bStat && bStat.accuracy !== null && bStat.accuracy < 80);
+        });
+      } else if (state.filterMode === "box" && state.selectedBox !== "ALL") {
+        ids = ids.filter(id => QUESTIONS.find(item => item.id === id).box === state.selectedBox);
+      }
+
+      if (ids.length === 0) {
+        ids = [...state.deckOrder];
+        state.filterMode = "all";
+        state.selectedBox = "ALL";
+        document.getElementById("box-select-dropdown").value = "ALL";
+      }
+
+      state.filteredIds = ids;
+      if (preserveId && ids.includes(preserveId)) {
+        state.currentIdx = ids.indexOf(preserveId);
+      } else {
+        state.currentIdx = 0;
+      }
+
+      updateFilterPillsUI();
+      renderCurrentQuestion(true);
+      updateTopTelemetry();
+    }
+
+    function setFilterMode(mode) {
+      state.filterMode = mode;
+      if (mode !== "box") {
+        state.selectedBox = "ALL";
+        document.getElementById("box-select-dropdown").value = "ALL";
+      }
+      applyFilter();
+    }
+
+    function setBoxFilter(boxId) {
+      if (boxId === "ALL") {
+        setFilterMode("all");
+        return;
+      }
+      state.filterMode = "box";
+      state.selectedBox = boxId;
+      document.getElementById("box-select-dropdown").value = boxId;
+      applyFilter();
+    }
+
+    function targetWeakBoxes() {
+      switchStageView("practice");
+      setFilterMode("weak");
+    }
+
+    function shuffleDeckSequence() {
+      const currentId = getActiveQuestion().id;
+      state.deckOrder = fisherYates(state.deckOrder);
+      switchStageView("practice");
+      applyFilter(currentId);
+    }
+
+    function updateFilterPillsUI() {
+      const active = "glass-btn-cerulean px-3.5 py-1.5 text-xs cursor-pointer";
+      const normal = "glass-btn px-3.5 py-1.5 text-xs cursor-pointer";
+      document.getElementById("pill-filter-all").className = state.filterMode === "all" ? active : normal;
+      document.getElementById("pill-filter-unmastered").className = state.filterMode === "unmastered" ? active : normal;
+      document.getElementById("pill-filter-bookmarked").className = state.filterMode === "bookmarked" ? active : normal;
+      document.getElementById("filtered-count-chip").textContent = state.filteredIds.length;
+    }
+
+    /**
+     * ============================================================================
+     * 6. RENDERING ACTIVE QUESTION (ZERO GHOST TEXT & RANDOMIZED OPTIONS)
+     * ============================================================================
+     */
+    function renderCurrentQuestion(reshuffle = true) {
+      const q = getActiveQuestion();
+      const prog = state.progress[q.id];
+      state.selectedOptionIdx = null;
+      state.submitted = false;
+
+      // Reset feedback capsule
+      const fb = document.getElementById("feedback-capsule");
+      fb.classList.add("hidden");
+      fb.classList.remove("anim-correct", "anim-wrong");
+
+      // Re-enable Check Answer button
+      const checkBtn = document.getElementById("btn-check");
+      checkBtn.disabled = false;
+      checkBtn.classList.remove("opacity-45");
+
+      // Update Header Pills
+      document.getElementById("item-number-pill").textContent = `ITEM ${state.currentIdx + 1} / ${state.filteredIds.length} (#${q.id})`;
+      const typeNames = {
+        mc: "Multiple Choice",
+        fill: "Fill in the Blank",
+        transform: "Transformation & Editing",
+        tf: "Meaning Nuance Check"
+      };
+      document.getElementById("item-type-pill").textContent = typeNames[q.type] || "Exercise";
+
+      const boxMeta = GRAMMAR_BOXES.find(b => b.id === q.box);
+      document.getElementById("item-box-pill").innerHTML = `
+        <span>BOX ${q.box}: ${boxMeta ? boxMeta.title : ""}</span>
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 16v-4m0-4h.01"/></svg>
+      `;
+      document.getElementById("item-reading-tag").textContent = q.context;
+      document.getElementById("item-instruction").textContent = q.instruction;
+
+      // Bookmark icon state
+      const bmBtn = document.getElementById("bookmark-btn");
+      if (prog.bookmarked) {
+        bmBtn.classList.add("text-amber-500", "bg-amber-50");
+        bmBtn.innerHTML = `<svg class="w-4 h-4 fill-amber-400" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>`;
+      } else {
+        bmBtn.classList.remove("text-amber-500", "bg-amber-50");
+        bmBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>`;
+      }
+
+      // Format sentence stem
+      const stemHtml = q.question
+        .replace(/_______/g, `<span class="inline-block min-w-[115px] border-b-2 border-cerulean text-cerulean text-center px-2 mx-1 font-mono">_______</span>`)
+        .replace(/\n/g, "<br>");
+      document.getElementById("item-stem").innerHTML = stemHtml;
+
+      // Clue pill
+      const clueBadge = document.getElementById("item-clue-badge");
+      if (q.clue) {
+        clueBadge.classList.remove("hidden");
+        clueBadge.textContent = q.clue;
+      } else {
+        clueBadge.classList.add("hidden");
+      }
+
+      // Render Answer Zone
+      const zone = document.getElementById("answer-zone");
+      if (q.type === "mc" || q.type === "tf") {
+        if (reshuffle || state.currentShuffledOptions.length === 0) {
+          state.currentShuffledOptions = q.type === "mc" ? fisherYates(q.options) : [...q.options];
+        }
+        const letters = ["A", "B", "C", "D"];
+        zone.innerHTML = `
+          <div class="grid grid-cols-1 ${q.type === 'tf' ? 'sm:grid-cols-2' : ''} gap-3">
+            ${state.currentShuffledOptions.map((opt, idx) => `
+              <button type="button" onclick="pickOption(${idx})" id="lens-opt-${idx}" class="lens-option w-full text-left p-4 flex items-center gap-3.5 cursor-pointer group">
+                <span class="w-8 h-8 rounded-full bg-white/85 border border-white group-hover:bg-cerulean group-hover:text-white font-mono font-bold text-xs text-cerulean flex items-center justify-center shrink-0 shadow-sm transition">
+                  ${letters[idx]}
+                </span>
+                <span class="font-semibold text-sm sm:text-base text-cobaltInk">${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        // Fill-in-the-blank & Transformation: ZERO GHOST TEXT (no placeholder attribute!)
+        zone.innerHTML = `
+          <div class="flex flex-col gap-2">
+            <label for="crystal-answer-input" class="text-xs font-mono font-semibold uppercase tracking-wider text-slate-600">
+              Type your answer in the crystal field below:
+            </label>
+            <input
+              type="text"
+              id="crystal-answer-input"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); checkUserAnswer(); }"
+              class="crystal-input-well w-full px-5 py-4 font-mono text-base sm:text-lg font-semibold"
+            />
+          </div>
+        `;
+        setTimeout(() => {
+          const inp = document.getElementById("crystal-answer-input");
+          if (inp) inp.focus();
+        }, 40);
+      }
+
+      document.getElementById("btn-prev").disabled = state.currentIdx === 0;
+    }
+
+    function pickOption(idx) {
+      if (state.submitted) return;
+      state.selectedOptionIdx = idx;
+      state.currentShuffledOptions.forEach((_, i) => {
+        const el = document.getElementById(`lens-opt-${i}`);
+        if (!el) return;
+        el.classList.toggle("lens-option-selected", i === idx);
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 7. ANSWER EVALUATION, IMMEDIATE FEEDBACK & "TRY AGAIN" LOOP
+     * ============================================================================
+     */
+    function sanitizeText(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[.,!?;:"']/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function checkUserAnswer() {
+      if (state.submitted) return;
+      const q = getActiveQuestion();
+      let isCorrect = false;
+
+      if (q.type === "mc" || q.type === "tf") {
+        if (state.selectedOptionIdx === null) {
+          displayNotice("Please choose one of the options above before checking.");
+          return;
+        }
+        isCorrect = state.currentShuffledOptions[state.selectedOptionIdx] === q.answer;
+      } else {
+        const inp = document.getElementById("crystal-answer-input");
+        const val = inp ? inp.value : "";
+        if (!val.trim()) {
+          displayNotice("Please type your response into the input field first.");
+          if (inp) inp.focus();
+          return;
+        }
+        const cleaned = sanitizeText(val);
+        isCorrect = q.accepted.some(ans => sanitizeText(ans) === cleaned);
+      }
+
+      state.submitted = true;
+      const prog = state.progress[q.id];
+      prog.attempts += 1;
+
+      const checkBtn = document.getElementById("btn-check");
+      checkBtn.disabled = true;
+      checkBtn.classList.add("opacity-45");
+
+      const fb = document.getElementById("feedback-capsule");
+      const icon = document.getElementById("feedback-badge-icon");
+      const heading = document.getElementById("feedback-heading");
+      const boxTag = document.getElementById("feedback-box-tag");
+      const body = document.getElementById("feedback-body");
+      const solPill = document.getElementById("feedback-solution-pill");
+      const btns = document.getElementById("feedback-buttons");
+
+      fb.classList.remove("hidden", "border-emerald-400", "bg-emerald-50/85", "border-rose-400", "bg-rose-50/85", "border-amber-400", "bg-amber-50/85", "anim-correct", "anim-wrong");
+      boxTag.textContent = `Box ${q.box}`;
+
+      if (isCorrect) {
+        prog.status = "mastered";
+        state.streak += 1;
+
+        fb.classList.add("border-emerald-400", "bg-emerald-50/85", "anim-correct");
+        icon.className = "w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-lg shadow-sm";
+        icon.textContent = "✓";
+        heading.className = "font-display font-extrabold text-base sm:text-lg text-emerald-800";
+        heading.textContent = "Spot On! Grammar Rule Mastered.";
+        body.textContent = q.explanation;
+        solPill.classList.add("hidden");
+
+        btns.innerHTML = `
+          <button onclick="goNext()" class="glass-btn-cerulean px-5 py-2 text-xs sm:text-sm cursor-pointer">
+            Next Item →
+          </button>
+        `;
+      } else {
+        if (prog.status !== "mastered") prog.status = "wrong";
+        state.streak = 0;
+
+        fb.classList.add("border-rose-400", "bg-rose-50/85", "anim-wrong");
+        icon.className = "w-10 h-10 rounded-2xl bg-rose-600 text-white flex items-center justify-center shrink-0 font-bold text-lg shadow-sm";
+        icon.textContent = "!";
+        heading.className = "font-display font-extrabold text-base sm:text-lg text-rose-800";
+        heading.textContent = "Not quite — Review the lens & try again!";
+
+        const boxMeta = GRAMMAR_BOXES.find(b => b.id === q.box);
+        body.textContent = `Grammar Lens ${q.box} (${boxMeta ? boxMeta.title : ""}): ${boxMeta ? boxMeta.summary : q.explanation}`;
+        solPill.classList.add("hidden");
+
+        btns.innerHTML = `
+          <button onclick="tryAgainItem()" class="glass-btn-cerulean px-5 py-2 text-xs sm:text-sm cursor-pointer">
+            ↻ Try Again (Reshuffled)
+          </button>
+          <button onclick="revealSolution()" class="glass-btn px-4 py-2 text-xs sm:text-sm cursor-pointer">
+            Reveal Answer &amp; Rule
+          </button>
+          <button onclick="inspectActiveGrammarBox()" class="glass-btn px-4 py-2 text-xs sm:text-sm text-cerulean cursor-pointer">
+            Open Box ${q.box}
+          </button>
+        `;
+      }
+
+      saveProgress();
+      updateTopTelemetry();
+    }
+
+    function tryAgainItem() {
+      // Re-renders item and re-shuffles multiple-choice options so no positional memorization occurs
+      renderCurrentQuestion(true);
+    }
+
+    function revealSolution() {
+      const q = getActiveQuestion();
+      const body = document.getElementById("feedback-body");
+      const solPill = document.getElementById("feedback-solution-pill");
+      body.textContent = q.explanation;
+      solPill.classList.remove("hidden");
+      solPill.textContent = `Correct Answer: ${q.type === "mc" || q.type === "tf" ? q.answer : q.displayAnswer}`;
+    }
+
+    function displayNotice(msg) {
+      const fb = document.getElementById("feedback-capsule");
+      const icon = document.getElementById("feedback-badge-icon");
+      const heading = document.getElementById("feedback-heading");
+      const boxTag = document.getElementById("feedback-box-tag");
+      const body = document.getElementById("feedback-body");
+      const solPill = document.getElementById("feedback-solution-pill");
+      const btns = document.getElementById("feedback-buttons");
+
+      fb.classList.remove("hidden", "border-emerald-400", "bg-emerald-50/85", "border-rose-400", "bg-rose-50/85", "anim-correct", "anim-wrong");
+      fb.classList.add("border-amber-400", "bg-amber-50/85");
+      icon.className = "w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 font-bold text-lg";
+      icon.textContent = "•";
+      heading.className = "font-display font-extrabold text-base text-amber-900";
+      heading.textContent = "Action Needed";
+      boxTag.textContent = "Student-Paced";
+      body.textContent = msg;
+      solPill.classList.add("hidden");
+      btns.innerHTML = "";
+    }
+
+    function goNext() {
+      if (state.currentIdx < state.filteredIds.length - 1) {
+        state.currentIdx += 1;
+        renderCurrentQuestion(true);
+      } else {
+        openItemStripModal();
+      }
+    }
+
+    function goPrev() {
+      if (state.currentIdx > 0) {
+        state.currentIdx -= 1;
+        renderCurrentQuestion(true);
+      }
+    }
+
+    function toggleBookmark() {
+      const q = getActiveQuestion();
+      state.progress[q.id].bookmarked = !state.progress[q.id].bookmarked;
+      saveProgress();
+      renderCurrentQuestion(false);
+      updateTopTelemetry();
+    }
+
+    /**
+     * ============================================================================
+     * 8. TELEMETRY RING, 18 GRAMMAR LENSES VIEW & RADAR VIEW
+     * ============================================================================
+     */
+    function updateTopTelemetry() {
+      const vals = Object.values(state.progress);
+      const mastered = vals.filter(v => v.status === "mastered").length;
+      const attempted = vals.filter(v => v.attempts > 0).length;
+      const bookmarked = vals.filter(v => v.bookmarked).length;
+
+      document.getElementById("hud-mastered").textContent = `${mastered} / 50`;
+      document.getElementById("hud-accuracy").textContent = attempted > 0
+        ? `${Math.round((mastered / attempted) * 100)}%`
+        : "—%";
+      document.getElementById("hud-streak").textContent = `${state.streak} ✦`;
+      document.getElementById("bookmark-count").textContent = bookmarked;
+
+      // Update circular SVG progress ring (circumference = 2 * pi * 14 ≈ 87.96)
+      const circ = 87.96;
+      const offset = circ - (mastered / 50) * circ;
+      const ring = document.getElementById("progress-ring-circle");
+      if (ring) ring.style.strokeDashoffset = offset.toFixed(2);
+    }
+
+    function renderGrammarLenses(query = "", highlightId = null) {
+      const grid = document.getElementById("lenses-grid");
+      const q = query.trim().toLowerCase();
+      const filtered = GRAMMAR_BOXES.filter(b =>
+        !q ||
+        b.id.toLowerCase().includes(q) ||
+        b.title.toLowerCase().includes(q) ||
+        b.summary.toLowerCase().includes(q) ||
+        b.rules.some(r => r.toLowerCase().includes(q))
+      );
+
+      grid.innerHTML = filtered.map(b => {
+        const isFocus = highlightId === b.id;
+        return `
+          <div id="lens-card-${b.id}" class="rounded-3xl p-5 border-2 ${isFocus ? 'border-cerulean bg-white/90 shadow-lg' : 'border-white/90 bg-white/60'} flex flex-col justify-between gap-3 shadow-sm">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-3 py-0.5 rounded-full bg-sky-100 border border-white font-mono text-xs font-bold text-cerulean">
+                  BOX ${b.id}
+                </span>
+                <button onclick="switchStageView('practice'); setBoxFilter('${b.id}')" class="glass-btn px-3 py-1 text-[11px] text-cerulean cursor-pointer">
+                  Practice Box ${b.id} →
+                </button>
+              </div>
+              <h3 class="font-display font-extrabold text-base sm:text-lg text-cobaltInk mb-1.5">${b.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">${b.summary}</p>
+              <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4 mb-3">
+                ${b.rules.map(r => `<li>${r}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="rounded-2xl bg-sky-50/90 border border-white p-3">
+              <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-laguna mb-1">Unit 8 Examples</div>
+              ${b.examples.map(ex => `<div class="text-xs font-semibold text-cobaltInk">• ${ex}</div>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function inspectActiveGrammarBox() {
+      const q = getActiveQuestion();
+      switchStageView("lenses");
+      renderGrammarLenses("", q.box);
+      setTimeout(() => {
+        const el = document.getElementById(`lens-card-${q.box}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 60);
+    }
+
+    function renderRadarGrid() {
+      const grid = document.getElementById("radar-lenses-grid");
+      const stats = computeBoxAnalytics();
+
+      grid.innerHTML = GRAMMAR_BOXES.map(b => {
+        const s = stats[b.id];
+        let pillCls = "bg-white/65 border-white text-cobaltInk";
+        let barCls = "bg-sky-300";
+        let pctText = "Open";
+        let width = 0;
+
+        if (s.accuracy !== null) {
+          pctText = `${s.accuracy}%`;
+          width = s.accuracy;
+          if (s.accuracy >= 80) {
+            pillCls = "bg-emerald-50/85 border-emerald-300 text-emerald-900";
+            barCls = "bg-emerald-500";
+          } else if (s.accuracy >= 50) {
+            pillCls = "bg-amber-50/85 border-amber-300 text-amber-900";
+            barCls = "bg-amber-500";
+          } else {
+            pillCls = "bg-rose-50/85 border-rose-300 text-rose-900";
+            barCls = "bg-rose-500";
+          }
+        }
+
+        return `
+          <button onclick="switchStageView('practice'); setBoxFilter('${b.id}')" class="text-left p-3.5 rounded-2xl border-2 ${pillCls} shadow-sm hover:-translate-y-1 transition cursor-pointer flex flex-col justify-between gap-1.5">
+            <div class="flex items-center justify-between w-full">
+              <span class="font-mono font-bold text-xs text-cerulean">${b.id}</span>
+              <span class="font-mono text-[11px] font-bold">${pctText}</span>
+            </div>
+            <div class="text-[11px] font-semibold line-clamp-1">${b.title}</div>
+            <div class="w-full h-1.5 rounded-full bg-slate-200/80 overflow-hidden mt-1">
+              <div class="h-full ${barCls} transition-all duration-500" style="width: ${width}%"></div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    /**
+     * ============================================================================
+     * 9. FLOATING CRYSTAL MODALS (1–50 JUMP MATRIX & RESET CONFIRMATION)
+     * ============================================================================
+     */
+    function openItemStripModal() {
+      const modal = document.getElementById("crystal-modal");
+      const card = document.getElementById("crystal-modal-card");
+
+      const pillsHtml = state.filteredIds.map((qId, idx) => {
+        const p = state.progress[qId];
+        const isCurrent = idx === state.currentIdx;
+        let cls = "bg-white/75 border-white text-cobaltInk";
+        if (p.status === "mastered") cls = "bg-emerald-100 border-emerald-400 text-emerald-900";
+        else if (p.status === "wrong") cls = "bg-rose-100 border-rose-400 text-rose-900";
+
+        const activeRing = isCurrent ? "ring-2 ring-cerulean scale-105 font-extrabold" : "";
+        return `
+          <button onclick="closeCrystalModal(); state.currentIdx=${idx}; renderCurrentQuestion(true);" class="py-2.5 rounded-2xl border font-mono text-xs font-bold shadow-sm transition cursor-pointer ${cls} ${activeRing}">
+            ${qId}
+          </button>
+        `;
+      }).join("");
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-cerulean">Student-Paced Navigation</span>
+            <h2 class="font-display font-extrabold text-xl text-cobaltInk">Jump to Item (${state.filteredIds.length} in Current View)</h2>
+          </div>
+          <button onclick="closeCrystalModal()" class="glass-btn px-4 py-1.5 text-xs cursor-pointer">Close ✕</button>
+        </div>
+        <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 mb-5">
+          ${pillsHtml}
+        </div>
+        <div class="flex items-center justify-between text-xs text-slate-600 pt-3 border-t border-white">
+          <div class="flex items-center gap-3">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Mastered</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 inline-block"></span> Retry Needed</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-300 inline-block"></span> Open</span>
+          </div>
+          <button onclick="closeCrystalModal()" class="glass-btn-cerulean px-4 py-1.5 text-xs cursor-pointer">Resume</button>
+        </div>
+      `;
+      modal.classList.remove("hidden");
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById("crystal-modal");
+      const card = document.getElementById("crystal-modal-card");
+      card.innerHTML = `
+        <h2 class="font-display font-extrabold text-xl text-cobaltInk mb-2">Reset All 50 Items?</h2>
+        <p class="text-sm text-slate-700 mb-6">This will clear your mastery progress, accuracy ring, and streak so you can start a fresh Unit 8 practice run.</p>
+        <div class="flex justify-end gap-2.5">
+          <button onclick="closeCrystalModal()" class="glass-btn px-5 py-2 text-xs sm:text-sm cursor-pointer">Cancel</button>
+          <button onclick="executeReset()" class="px-5 py-2 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-bold shadow cursor-pointer">Reset Progress</button>
+        </div>
+      `;
+      modal.classList.remove("hidden");
+    }
+
+    function executeReset() {
+      QUESTIONS.forEach(q => {
+        state.progress[q.id] = { status: "unanswered", attempts: 0, bookmarked: false };
+      });
+      state.streak = 0;
+      state.deckOrder = QUESTIONS.map(q => q.id);
+      saveProgress();
+      closeCrystalModal();
+      switchStageView("practice");
+      setFilterMode("all");
+    }
+
+    function closeCrystalModal() {
+      document.getElementById("crystal-modal").classList.add("hidden");
+    }
+
+    /**
+     * ============================================================================
+     * 10. SUBTLE CURSOR-TRACKED 3D OPTICAL TILT ON THE ACRYLIC SLAB
+     * ============================================================================
+     */
+    function initOpticalTilt() {
+      const slab = document.getElementById("optical-card");
+      if (!slab) return;
+      slab.addEventListener("mousemove", (e) => {
+        if (window.innerWidth < 1024) return;
+        const rect = slab.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        slab.style.transform = `perspective(1300px) rotateY(${x * 2.6}deg) rotateX(${-y * 2.6}deg)`;
+      });
+      slab.addEventListener("mouseleave", () => {
+        slab.style.transform = `perspective(1300px) rotateY(0deg) rotateX(0deg)`;
+      });
+    }
+
+    function populateDropdown() {
+      const dd = document.getElementById("box-select-dropdown");
+      GRAMMAR_BOXES.forEach(b => {
+        const opt = document.createElement("option");
+        opt.value = b.id;
+        opt.textContent = `Box ${b.id} — ${b.title}`;
+        dd.appendChild(opt);
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadProgress();
+      populateDropdown();
+      applyFilter();
+      initOpticalTilt();
+    });
+  </script>
+</body>
+</html>
